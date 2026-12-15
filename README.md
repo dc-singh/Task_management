@@ -50,6 +50,8 @@ task_management_app/
 │       ├── db.py          # Database connection setup
 │       ├── helper.py      # Helper functions (JWT authentication)
 │       └── settings.py    # Environment settings loader
+├── Test/
+│   └── test_app.py        # API smoke and task lifecycle tests
 └── .env                   # Local environment variables (not committed)
 ```
 
@@ -85,6 +87,14 @@ uvicorn main:app --reload
 
 6. Open API docs at `http://127.0.0.1:8000/docs`.
 
+### Running Tests
+
+Run the API smoke tests from the project root:
+
+```bash
+python -m pytest
+```
+
 ### API Overview
 
 Base path prefixes are applied per router.
@@ -111,4 +121,4 @@ Base path prefixes are applied per router.
 
 - Database tables are created automatically on startup via SQLAlchemy metadata.
 - Passwords are stored as secure hashes using pwdlib; no login endpoint exists yet.
-- Add tests, validation, and auth before production use.
+- The test suite uses an isolated in-memory SQLite database.
